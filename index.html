@@ -180,7 +180,30 @@ a{color:#1D4ED8}a:hover{color:#14213D}
 <section style="background: #FFFFFF; border-top: 1px solid #D5DBE6">
 <div style="max-width: 1120px; margin: 0 auto; padding: clamp(48px, 7vw, 80px) 24px; display: flex; flex-wrap: wrap; gap: 16px 48px">
 <h2 style="margin: 0; flex: 1 1 240px; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(28px, 4vw, 36px)">Quem faz</h2>
-<p style="margin: 0; flex: 2 1 300px; max-width: 60ch; font-size: 19px; color: #46536E">Sou Eli, desenvolvedor. Trabalho com sistemas de gestão, integrações e automação. Você fala direto com quem constrói.</p>
+<p style="margin: 0; flex: 2 1 300px; max-width: 60ch; font-size: 19px; color: #46536E">Sou Eli Junior, desenvolvedor. Trabalho com sistemas de gestão de empresas, integrações e automação, em áreas como faturamento e financeiro. Você fala direto com quem constrói.</p>
+</div>
+</section>
+
+<section id="dados">
+<div style="max-width: 1120px; margin: 0 auto; padding: clamp(48px, 7vw, 80px) 24px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(28px, 4vw, 36px)">Onde ficam os dados dos seus clientes</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px; font-weight: 600">Separados por escritório</h3><p style="margin: 0; color: #46536E">Cada escritório tem a própria instalação e o próprio banco. Um não enxerga o outro.</p></div>
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px; font-weight: 600">No nome do escritório</h3><p style="margin: 0; color: #46536E">A conta do WhatsApp e o banco ficam com você. Eu cuido do sistema, você é o dono.</p></div>
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px; font-weight: 600">Acesso que você corta</h3><p style="margin: 0; color: #46536E">Você pode retirar o meu acesso quando quiser. O prazo para apagar os dados fica por escrito.</p></div>
+</div>
+</div>
+</section>
+
+<section id="perguntas" style="background: #FFFFFF; border-top: 1px solid #D5DBE6">
+<div style="max-width: 1120px; margin: 0 auto; padding: clamp(48px, 7vw, 80px) 24px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(28px, 4vw, 36px)">Perguntas diretas</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 32px">
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px; font-weight: 600">Funciona no número que eu já uso?</h3><p style="margin: 0; color: #46536E">Em geral sim, se você já usa o WhatsApp Business. Confiro a sua conta antes de começar.</p></div>
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px; font-weight: 600">Quanto custa?</h3><p style="margin: 0; color: #46536E">Depende da tarefa. Você recebe valor e prazo por escrito antes de decidir.</p></div>
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px; font-weight: 600">O robô fala pelo advogado?</h3><p style="margin: 0; color: #46536E">Não. Ele coleta os dados e organiza. Opinião sobre o caso, honorários e envio de avisos dependem de você.</p></div>
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px; font-weight: 600">Como sei que vai funcionar?</h3><p style="margin: 0; color: #46536E">Você testa antes. Começamos com uma tarefa só e dados inventados, e os dados reais só entram com o seu ok.</p></div>
+</div>
 </div>
 </section>
 
@@ -196,7 +219,15 @@ a{color:#1D4ED8}a:hover{color:#14213D}
 
 </div>
 <script>
-const genero = () => document.querySelectorAll('.gen').forEach(s => s.textContent = document.getElementById('genero').value);
+const exemplos = { nome: { a: 'Maria Exemplo da Silva', o: 'João Exemplo da Silva' }, profissao: { a: 'professora', o: 'professor' } };
+const genero = () => {
+  const g = document.getElementById('genero').value;
+  document.querySelectorAll('.gen').forEach(s => s.textContent = g);
+  for (const id in exemplos) {
+    const campo = document.getElementById(id);
+    if (Object.values(exemplos[id]).includes(campo.value.trim())) { campo.value = exemplos[id][g]; campo.dispatchEvent(new Event('input')); }
+  }
+};
 document.getElementById('genero').addEventListener('change', genero); genero();
 for (const id of ['nome','profissao']) document.getElementById(id).addEventListener('input', e => { document.getElementById(id+'Doc').textContent = e.target.value || '__________'; });
 </script>
