@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eli Junior: automação para advocacia</title>
+<meta name="description" content="Automações sob medida para escritórios de advocacia: documentos, atendimento e avisos ao cliente.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://juniorapeles.github.io/portfolio/">
+<meta property="og:title" content="Eli Junior: automação para advocacia">
+<meta property="og:description" content="Automações sob medida para escritórios de advocacia: documentos, atendimento e avisos ao cliente.">
+<meta property="og:image" content="https://juniorapeles.github.io/portfolio/previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 body{margin:0}
@@ -59,6 +67,7 @@ a{color:#1D4ED8}a:hover{color:#14213D}
 <p style="margin: 0; font-weight: 600">Teste: digite e veja o documento se preencher.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <label for="nome" style="flex: 2 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600">Nome do cliente<input id="nome" type="text" value="Maria Exemplo da Silva" style="min-height: 44px; box-sizing: border-box; width: 100%; padding: 8px 12px; border: 1px solid #8A96AD; border-radius: 4px; font: 16px 'IBM Plex Sans', sans-serif; color: #14213D; background: #FFFFFF"></label>
+<label for="genero" style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600">Gênero no documento<select id="genero" style="min-height: 44px; box-sizing: border-box; width: 100%; padding: 8px 12px; border: 1px solid #8A96AD; border-radius: 4px; font: 16px 'IBM Plex Sans', sans-serif; color: #14213D; background: #FFFFFF"><option value="a">Feminino</option><option value="o">Masculino</option></select></label>
 <label for="profissao" style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600">Profissão<input id="profissao" type="text" value="professora" style="min-height: 44px; box-sizing: border-box; width: 100%; padding: 8px 12px; border: 1px solid #8A96AD; border-radius: 4px; font: 16px 'IBM Plex Sans', sans-serif; color: #14213D; background: #FFFFFF"></label>
 </div>
 <div style="min-width: 0; background: #FFFFFF; border: 1px solid #D5DBE6; border-radius: 4px; padding: clamp(20px, 4vw, 40px); box-shadow: 0 24px 48px -24px rgba(20,33,61,0.28); display: flex; flex-direction: column; gap: 20px; font-family: 'Source Serif 4', Georgia, serif">
@@ -67,7 +76,7 @@ a{color:#1D4ED8}a:hover{color:#14213D}
 <span style="color: #166534; font-weight: 600">Preenchido pelo cadastro</span>
 </div>
 <div style="text-align: center; font-weight: 600; font-size: 20px">PROCURAÇÃO</div>
-<p style="margin: 0; font-size: 17px; line-height: 2"><strong>Outorgante:</strong> <span style="background: #FDEB9E; padding: 2px 1px"><span id="nomeDoc">Maria Exemplo da Silva</span></span>, <span style="background: #FDEB9E; padding: 2px 1px">brasileira</span>, <span style="background: #FDEB9E; padding: 2px 1px"><span id="profissaoDoc">professora</span></span>, inscrita no CPF sob o nº <span style="background: #FDEB9E; padding: 2px 1px">000.000.000-00</span>.</p>
+<p style="margin: 0; font-size: 17px; line-height: 2"><strong>Outorgante:</strong> <span style="background: #FDEB9E; padding: 2px 1px"><span id="nomeDoc">Maria Exemplo da Silva</span></span>, <span style="background: #FDEB9E; padding: 2px 1px">brasileir<span class="gen">a</span></span>, <span style="background: #FDEB9E; padding: 2px 1px"><span id="profissaoDoc">professora</span></span>, inscrit<span class="gen">a</span> no CPF sob o nº <span style="background: #FDEB9E; padding: 2px 1px">000.000.000-00</span>.</p>
 <p style="margin: 0; font-size: 17px; line-height: 2"><strong>Outorgado:</strong> <span style="background: #FDEB9E; padding: 2px 1px">Dr. João Modelo</span>, OAB/SP nº <span style="background: #FDEB9E; padding: 2px 1px">000.000</span>.</p>
 <p style="margin: 0; font-size: 17px; line-height: 2; color: #46536E"><strong>Poderes:</strong> os da cláusula <em>ad judicia</em>, para o foro em geral.</p>
 <div style="border-top: 1px solid #14213D; width: 220px; margin: 24px auto 0; padding-top: 8px; text-align: center; font-size: 14px">Outorgante</div>
@@ -122,7 +131,7 @@ a{color:#1D4ED8}a:hover{color:#14213D}
 <div class="col">
 <h3>O advogado aprova, o cliente entende</h3>
 <label>Cliente<input id="vNome" value="Maria"></label>
-<label>Andamento<select id="vFase"><option value="a audiência foi marcada. Vamos combinar um horário para você se preparar">Audiência marcada</option><option value="o juiz pediu mais um documento. Vamos te dizer qual e como enviar">Juntada de documento</option><option value="saiu a sentença. Vamos explicar o resultado e os próximos passos em uma conversa">Sentença publicada</option></select></label>
+<label>Andamento<select id="vFase"><option value="a audiência foi marcada. Vamos combinar um horário para você se preparar">Audiência marcada</option><option value="um novo documento foi incluído no processo. Vamos analisar e avisamos se precisar de algo">Juntada de documento</option><option value="saiu a sentença. Vamos explicar o resultado e os próximos passos em uma conversa">Sentença publicada</option></select></label>
 <button type="button" class="acao" id="vOk">Aprovar mensagem</button>
 </div>
 <div class="col papel" aria-live="polite">
@@ -180,12 +189,14 @@ a{color:#1D4ED8}a:hover{color:#14213D}
 <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(28px, 4vw, 36px)">Qual tarefa você não aguenta mais repetir?</h2>
 <p style="margin: 0; color: #C5CEE0">WhatsApp (11) 97471-7097</p>
 </div>
-<a href="https://wa.me/5511974717097" target="_blank" rel="noopener" style="min-height: 48px; padding: 14px 24px; background: #FDEB9E; color: #14213D; border: 0; border-radius: 4px; font: 600 17px 'IBM Plex Sans', sans-serif; cursor: pointer; display: inline-flex; align-items: center; box-sizing: border-box; text-decoration: none">Conversar no WhatsApp</a>
+<a href="https://wa.me/5511974717097?text=Oi%2C%20Eli!%20Vi%20seu%20site%20e%20quero%20automatizar%20uma%20tarefa%20do%20meu%20escrit%C3%B3rio%3A%20" target="_blank" rel="noopener" style="min-height: 48px; padding: 14px 24px; background: #FDEB9E; color: #14213D; border: 0; border-radius: 4px; font: 600 17px 'IBM Plex Sans', sans-serif; cursor: pointer; display: inline-flex; align-items: center; box-sizing: border-box; text-decoration: none">Conversar no WhatsApp</a>
 </div>
 </section>
 
 </div>
 <script>
+const genero = () => document.querySelectorAll('.gen').forEach(s => s.textContent = document.getElementById('genero').value);
+document.getElementById('genero').addEventListener('change', genero); genero();
 for (const id of ['nome','profissao']) document.getElementById(id).addEventListener('input', e => { document.getElementById(id+'Doc').textContent = e.target.value || '__________'; });
 </script>
 <script>
