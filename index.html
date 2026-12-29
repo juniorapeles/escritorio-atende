@@ -10,6 +10,30 @@ body{margin:0}
 a{color:#1D4ED8}a:hover{color:#14213D}
 @media (max-width:520px){.menu-link{display:none}}
 </style>
+<style>
+#demos{background:#14213D;color:#FFFFFF}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(48px,7vw,80px) 24px}
+#demos h2{margin:0 0 8px;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:clamp(28px,4vw,36px)}
+.abas{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 16px}
+.abas button,.setas button,.acao{min-height:44px;padding:8px 16px;border-radius:4px;font:600 16px 'IBM Plex Sans',sans-serif;cursor:pointer}
+.abas button{background:transparent;color:#FFFFFF;border:1px solid #8A96AD}
+.abas button[aria-pressed="true"]{background:#FDEB9E;border-color:#FDEB9E;color:#14213D}
+.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;background:#FFFFFF;color:#14213D;border-radius:6px;padding:clamp(16px,3vw,32px)}
+.col{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.col h3{margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:24px}
+.col p{margin:0}
+.col label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.col input,.col select,.col textarea{min-height:44px;box-sizing:border-box;width:100%;padding:8px 12px;border:1px solid #8A96AD;border-radius:4px;font:16px 'IBM Plex Sans',sans-serif;color:#14213D;background:#FFFFFF}
+.acao{background:#1D4ED8;color:#FFFFFF;border:0;align-self:flex-start}
+.papel{border:1px solid #D5DBE6;border-radius:4px;padding:24px;background:#F3F5F8;line-height:1.7;overflow-wrap:anywhere}
+.papel b{font-weight:600}
+.papel span{background:#FDEB9E;padding:2px 1px}
+.setas{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.setas button{background:#FFFFFF;color:#14213D;border:0}
+#folha{display:none}
+@media print{body.imprimindo>*{display:none!important}body.imprimindo>#folha{display:block!important;border:0;background:#FFFFFF}}
+</style>
 </head>
 <body>
 <div style="background: #F3F5F8; color: #14213D; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
@@ -18,6 +42,7 @@ a{color:#1D4ED8}a:hover{color:#14213D}
 <span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600">Eli Junior</span>
 <nav style="display: flex; flex-wrap: wrap; gap: 8px">
 <a class="menu-link" href="#servicos" style="padding: 10px 14px; text-decoration: none; color: #14213D">O que automatizo</a>
+<a class="menu-link" href="#demos" style="padding: 10px 14px; text-decoration: none; color: #14213D">Demonstrações</a>
 <a class="menu-link" href="#como" style="padding: 10px 14px; text-decoration: none; color: #14213D">Como trabalho</a>
 <a href="#conversa" style="padding: 10px 18px; text-decoration: none; color: #FFFFFF; background: #14213D; border-radius: 4px">Conversar</a>
 </nav>
@@ -46,6 +71,71 @@ a{color:#1D4ED8}a:hover{color:#14213D}
 <p style="margin: 0; font-size: 17px; line-height: 2"><strong>Outorgado:</strong> <span style="background: #FDEB9E; padding: 2px 1px">Dr. João Modelo</span>, OAB/SP nº <span style="background: #FDEB9E; padding: 2px 1px">000.000</span>.</p>
 <p style="margin: 0; font-size: 17px; line-height: 2; color: #46536E"><strong>Poderes:</strong> os da cláusula <em>ad judicia</em>, para o foro em geral.</p>
 <div style="border-top: 1px solid #14213D; width: 220px; margin: 24px auto 0; padding-top: 8px; text-align: center; font-size: 14px">Outorgante</div>
+</div>
+</div>
+</section>
+
+<section id="demos">
+<div class="wrap">
+<h2>Veja funcionando</h2>
+<p style="margin:0;color:#D5DBE6">Três demonstrações com dados fictícios. Nada do que você digitar é enviado ou salvo.</p>
+<div class="abas">
+<button type="button" aria-pressed="true">Contrato de honorários</button>
+<button type="button" aria-pressed="false">Primeiro atendimento</button>
+<button type="button" aria-pressed="false">Aviso ao cliente</button>
+</div>
+<div class="trilho">
+
+<div class="slide">
+<div class="col">
+<h3>Contrato em um minuto</h3>
+<label>Cliente<input id="cNome" value="Maria Exemplo da Silva"></label>
+<label>Serviço<input id="cServico" value="ação de cobrança"></label>
+<label>Valor total (R$)<input id="cValor" type="number" min="0" step="100" value="3000"></label>
+<label>Parcelas<input id="cParc" type="number" min="1" max="60" value="6"></label>
+<button type="button" class="acao" id="cPdf">Imprimir ou salvar em PDF</button>
+</div>
+<div class="col papel" id="contrato">
+<p style="text-align:center"><b>CONTRATO DE HONORÁRIOS</b></p>
+<p><b>Contratante:</b> <span id="oNome"></span>.</p>
+<p><b>Objeto:</b> prestação de serviços advocatícios em <span id="oServico"></span>.</p>
+<p><b>Honorários:</b> <span id="oValor"></span>, em <span id="oParc"></span>.</p>
+<p style="font-size:13px;color:#46536E">Modelo de demonstração. O texto real é o do escritório.</p>
+</div>
+</div>
+
+<div class="slide" inert>
+<form class="col" id="fAt">
+<h3>O cliente preenche antes da reunião</h3>
+<label>Nome<input id="aNome" value="João Exemplo" required></label>
+<label>Assunto<select id="aArea"><option>Trabalhista</option><option>Família</option><option>Consumidor</option><option>Previdenciário</option></select></label>
+<label>O que aconteceu<textarea id="aRel" rows="3" required>Fui dispensado e não recebi as verbas.</textarea></label>
+<button type="submit" class="acao">Gerar ficha</button>
+</form>
+<div class="col papel" aria-live="polite">
+<p><b>Ficha para o advogado</b></p>
+<div id="ficha">Clique em "Gerar ficha".</div>
+</div>
+</div>
+
+<div class="slide" inert>
+<div class="col">
+<h3>O advogado aprova, o cliente entende</h3>
+<label>Cliente<input id="vNome" value="Maria"></label>
+<label>Andamento<select id="vFase"><option value="a audiência foi marcada. Vamos combinar um horário para você se preparar">Audiência marcada</option><option value="o juiz pediu mais um documento. Vamos te dizer qual e como enviar">Juntada de documento</option><option value="saiu a sentença. Vamos explicar o resultado e os próximos passos em uma conversa">Sentença publicada</option></select></label>
+<button type="button" class="acao" id="vOk">Aprovar mensagem</button>
+</div>
+<div class="col papel" aria-live="polite">
+<p><b>Mensagem sugerida</b></p>
+<p id="vMsg"></p>
+<p id="vStatus" style="font-weight:600"></p>
+</div>
+</div>
+
+</div>
+<div class="setas">
+<button type="button" id="ant">Anterior</button>
+<button type="button" id="prox">Próximo</button>
 </div>
 </div>
 </section>
@@ -97,6 +187,46 @@ a{color:#1D4ED8}a:hover{color:#14213D}
 </div>
 <script>
 for (const id of ['nome','profissao']) document.getElementById(id).addEventListener('input', e => { document.getElementById(id+'Doc').textContent = e.target.value || '__________'; });
+</script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const trilho = document.querySelector('.trilho'), slides = [...trilho.children], abas = [...document.querySelectorAll('.abas button')];
+let atual = 0;
+const marca = i => { atual = i; abas.forEach((b, n) => b.setAttribute('aria-pressed', n === i)); slides.forEach((s, n) => s.inert = n !== i); };
+const ir = i => { i = (i + slides.length) % slides.length; marca(i); trilho.scrollTo({ left: i * trilho.clientWidth, behavior: 'smooth' }); };
+abas.forEach((b, i) => b.onclick = () => ir(i));
+$('ant').onclick = () => ir(atual - 1);
+$('prox').onclick = () => ir(atual + 1);
+let espera;
+trilho.addEventListener('scroll', () => { clearTimeout(espera); espera = setTimeout(() => marca(Math.round(trilho.scrollLeft / trilho.clientWidth)), 120); });
+addEventListener('resize', () => trilho.scrollTo({ left: atual * trilho.clientWidth }));
+const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const contrato = () => {
+  const v = Math.max(0, Number($('cValor').value) || 0), n = Math.min(60, Math.max(1, Math.floor(Number($('cParc').value) || 1)));
+  const c = Math.round(v * 100), base = Math.floor(c / n), resto = c - base * n;
+  $('oNome').textContent = $('cNome').value || '__________';
+  $('oServico').textContent = $('cServico').value || '__________';
+  $('oValor').textContent = brl(v);
+  $('oParc').textContent = n === 1 ? 'parcela única' : resto ? `${n - 1} parcelas de ${brl(base / 100)} e uma de ${brl((base + resto) / 100)}` : `${n} parcelas de ${brl(base / 100)}`;
+};
+['cNome', 'cServico', 'cValor', 'cParc'].forEach(id => $(id).addEventListener('input', contrato));
+const prepara = () => {
+  const f = $('contrato').cloneNode(true); f.id = 'folha'; f.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+  $('folha')?.remove(); document.body.append(f); document.body.classList.add('imprimindo');
+};
+$('cPdf').onclick = () => { prepara(); print(); };
+addEventListener('afterprint', () => { document.body.classList.remove('imprimindo'); $('folha')?.remove(); });
+$('fAt').onsubmit = e => {
+  e.preventDefault();
+  $('ficha').replaceChildren(...[['Nome', $('aNome').value], ['Assunto', $('aArea').value], ['Relato', $('aRel').value]].map(([k, v]) => {
+    const p = document.createElement('p'), b = document.createElement('b'); b.textContent = k + ': '; p.append(b, v); return p; }));
+};
+const aviso = () => { $('vMsg').textContent = `Olá, ${$('vNome').value || 'cliente'}! Uma novidade no seu processo: ${$('vFase').value}.`; $('vStatus').textContent = 'Aguardando aprovação'; };
+['vNome', 'vFase'].forEach(id => $(id).addEventListener('input', aviso));
+$('vOk').onclick = () => $('vStatus').textContent = 'Aprovada. Nesta demonstração nada é enviado.';
+contrato(); aviso();
+})();
 </script>
 </body>
 </html>
