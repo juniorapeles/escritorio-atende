@@ -40,6 +40,17 @@ mark{background:linear-gradient(transparent 62%,#FDEB9E 62%);color:#14213D;paddi
 .papel{border:1px solid #D5DBE6;border-radius:4px;padding:24px;background:#F3F5F8;line-height:1.7;overflow-wrap:anywhere}
 .papel b{font-weight:600}
 .papel span{background:#FDEB9E;padding:2px 1px}
+.acao:disabled{background:#8A96AD;cursor:not-allowed}
+.aviso{color:#B91C1C;font-weight:600;font-size:15px}
+.aviso:empty{display:none}
+.conversa{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow-y:auto}
+.conversa p{max-width:85%;padding:8px 12px;border-radius:6px;background:#F3F5F8;border:1px solid #D5DBE6;overflow-wrap:anywhere}
+.conversa p.eu{align-self:flex-end;background:#FDEB9E;border-color:#FDEB9E}
+#fAt{display:flex;flex-direction:column;gap:8px}
+.linha{display:flex;flex-wrap:wrap;gap:8px}
+.leve{min-height:44px;padding:8px 16px;border-radius:4px;font:600 16px 'IBM Plex Sans',sans-serif;cursor:pointer;background:#FFFFFF;color:#14213D;border:1px solid #8A96AD}
+.prio{align-self:flex-start;background:#B91C1C;color:#FFFFFF;font-weight:600;font-size:14px;padding:2px 10px;border-radius:4px}
+.prio[hidden]{display:none}
 .setas{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 .setas button{background:#FFFFFF;color:#14213D;border:0}
 #folha{display:none}
@@ -98,19 +109,38 @@ mark{background:linear-gradient(transparent 62%,#FDEB9E 62%);color:#14213D;paddi
 <h2>Veja funcionando</h2>
 <p style="margin:0;color:#D5DBE6">Três demonstrações com dados fictícios. Nada do que você digitar é enviado ou salvo.</p>
 <div class="abas">
-<button type="button" aria-pressed="true">Contrato de honorários</button>
-<button type="button" aria-pressed="false">Primeiro atendimento</button>
+<button type="button" aria-pressed="true">Primeiro atendimento</button>
+<button type="button" aria-pressed="false">Contrato de honorários</button>
 <button type="button" aria-pressed="false">Aviso ao cliente</button>
 </div>
 <div class="trilho">
 
 <div class="slide">
 <div class="col">
+<h3>O cliente preenche antes da reunião</h3>
+<div id="conv" class="conversa" role="log" aria-label="Conversa de exemplo" tabindex="0"></div>
+<form id="fAt" novalidate></form>
+<p id="aAviso" class="aviso" role="alert"></p>
+<div class="linha">
+<button type="button" class="leve" id="aGanho">Eu ganho essa causa?</button>
+<button type="button" class="leve" id="aNovo">Recomeçar</button>
+</div>
+</div>
+<div class="col papel" aria-live="polite">
+<p><b>Ficha para o advogado</b></p>
+<p id="aPrio" class="prio" hidden>Ver primeiro</p>
+<div id="ficha"></div>
+</div>
+</div>
+
+<div class="slide" inert>
+<div class="col">
 <h3>Contrato em um minuto</h3>
 <label>Cliente<input id="cNome" value="Maria Exemplo da Silva"></label>
 <label>Serviço<input id="cServico" value="ação de cobrança"></label>
 <label>Valor total (R$)<input id="cValor" type="number" min="0" step="100" value="3000"></label>
-<label>Parcelas<input id="cParc" type="number" min="1" max="60" value="6"></label>
+<label>Parcelas<input id="cParc" type="number" min="1" max="60" step="1" value="6"></label>
+<p id="cAviso" class="aviso" role="alert"></p>
 <button type="button" class="acao" id="cPdf">Imprimir ou salvar em PDF</button>
 </div>
 <div class="col papel" id="contrato">
@@ -123,24 +153,10 @@ mark{background:linear-gradient(transparent 62%,#FDEB9E 62%);color:#14213D;paddi
 </div>
 
 <div class="slide" inert>
-<form class="col" id="fAt">
-<h3>O cliente preenche antes da reunião</h3>
-<label>Nome<input id="aNome" value="João Exemplo" required></label>
-<label>Assunto<select id="aArea"><option>Trabalhista</option><option>Família</option><option>Consumidor</option><option>Previdenciário</option></select></label>
-<label>O que aconteceu<textarea id="aRel" rows="3" required>Fui dispensado e não recebi as verbas.</textarea></label>
-<button type="submit" class="acao">Gerar ficha</button>
-</form>
-<div class="col papel" aria-live="polite">
-<p><b>Ficha para o advogado</b></p>
-<div id="ficha">Clique em "Gerar ficha".</div>
-</div>
-</div>
-
-<div class="slide" inert>
 <div class="col">
 <h3>O advogado aprova, o cliente entende</h3>
 <label>Cliente<input id="vNome" value="Maria"></label>
-<label>Andamento<select id="vFase"><option value="a audiência foi marcada. Vamos combinar um horário para você se preparar">Audiência marcada</option><option value="um novo documento foi incluído no processo. Vamos analisar e avisamos se precisar de algo">Juntada de documento</option><option value="saiu a sentença. Vamos explicar o resultado e os próximos passos em uma conversa">Sentença publicada</option></select></label>
+<label>Andamento<select id="vFase"><option value="a audiência foi marcada. Vamos combinar um horário para você se preparar">Audiência marcada</option><option value="juntada">Juntada de documento</option><option value="saiu a sentença. Vamos explicar o resultado e os próximos passos em uma conversa">Sentença publicada</option></select></label>
 <button type="button" class="acao" id="vOk">Aprovar mensagem</button>
 </div>
 <div class="col papel" aria-live="polite">
@@ -269,11 +285,16 @@ trilho.addEventListener('scroll', () => { clearTimeout(espera); espera = setTime
 addEventListener('resize', () => trilho.scrollTo({ left: atual * trilho.clientWidth }));
 const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const contrato = () => {
-  const v = Math.max(0, Number($('cValor').value) || 0), n = Math.min(60, Math.max(1, Math.floor(Number($('cParc').value) || 1)));
-  const c = Math.round(v * 100), base = Math.floor(c / n), resto = c - base * n;
+  const vt = $('cValor').value, pt = $('cParc').value, c = Math.round(Number(vt) * 100), n = Number(pt);
+  const okV = vt !== '' && Number.isFinite(c) && c > 0, okP = pt !== '' && Number.isInteger(n) && n >= 1 && n <= 60;
+  const erro = !okV ? 'Informe um valor maior que zero.' : !okP ? 'Parcelas: um número inteiro de 1 a 60.' : c < n ? 'O valor é baixo demais para esse número de parcelas.' : '';
+  if ($('cAviso').textContent !== erro) $('cAviso').textContent = erro;
+  $('cPdf').disabled = !!erro;
   $('oNome').textContent = $('cNome').value || '__________';
   $('oServico').textContent = $('cServico').value || '__________';
-  $('oValor').textContent = brl(v);
+  $('oValor').textContent = okV ? brl(c / 100) : '__________';
+  if (erro) { $('oParc').textContent = '__________'; return; }
+  const base = Math.floor(c / n), resto = c - base * n;
   $('oParc').textContent = n === 1 ? 'parcela única' : resto ? `${n - 1} parcelas de ${brl(base / 100)} e uma de ${brl((base + resto) / 100)}` : `${n} parcelas de ${brl(base / 100)}`;
 };
 ['cNome', 'cServico', 'cValor', 'cParc'].forEach(id => $(id).addEventListener('input', contrato));
@@ -283,15 +304,71 @@ const prepara = () => {
 };
 $('cPdf').onclick = () => { prepara(); print(); };
 addEventListener('afterprint', () => { document.body.classList.remove('imprimindo'); $('folha')?.remove(); });
+const passos = [
+  { id: 'nome', rotulo: 'Nome', pergunta: 'Olá! Qual é o seu nome?', exemplo: 'João Exemplo' },
+  { id: 'relato', rotulo: 'O que aconteceu', pergunta: 'O que aconteceu?', exemplo: 'Fui dispensado e não recebi as verbas.', longo: true },
+  { id: 'prazo', rotulo: 'Prazo, audiência ou assinatura', pergunta: 'Tem prazo, audiência ou documento para assinar?', opcoes: ['Sim', 'Não', 'Não sei'] },
+  { id: 'horario', rotulo: 'Melhor horário', pergunta: 'Qual é o melhor horário para falar com você?', exemplo: 'Amanhã de manhã' }
+];
+let passo = 0, dados = {};
+const fala = (texto, eu) => {
+  const p = document.createElement('p'); p.textContent = texto; if (eu) p.className = 'eu';
+  $('conv').append(p); $('conv').scrollTop = $('conv').scrollHeight;
+};
+const ficha = () => {
+  $('ficha').replaceChildren(...passos.map(x => {
+    const p = document.createElement('p'), b = document.createElement('b'); b.textContent = x.rotulo + ': '; p.append(b, dados[x.id] || '—'); return p; }));
+  $('aPrio').hidden = dados.prazo !== 'Sim' && dados.prazo !== 'Não sei';
+};
+const pede = focar => {
+  const f = $('fAt'), x = passos[passo];
+  f.replaceChildren(); $('aAviso').textContent = '';
+  if (!x) return;
+  fala(x.pergunta);
+  if (x.opcoes) {
+    const linha = document.createElement('div'); linha.className = 'linha';
+    linha.append(...x.opcoes.map(o => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'leve'; b.textContent = o; b.onclick = () => responde(o); return b; }));
+    f.append(linha);
+  } else {
+    const rotulo = document.createElement('label'), campo = document.createElement(x.longo ? 'textarea' : 'input'), botao = document.createElement('button');
+    campo.id = 'aCampo'; campo.value = x.exemplo; if (x.longo) campo.rows = 2;
+    rotulo.append('Sua resposta', campo);
+    botao.type = 'submit'; botao.className = 'acao'; botao.textContent = 'Responder';
+    f.append(rotulo, botao);
+  }
+  if (focar) f.querySelector('input,textarea,button').focus({ preventScroll: true });
+};
+const responde = valor => {
+  dados[passos[passo].id] = valor; fala(valor, true); ficha(); passo++;
+  pede(true);
+  if (passo === passos.length) { fala('Pronto, a ficha está montada. Nesta demonstração nada é enviado.'); $('aNovo').focus({ preventScroll: true }); }
+};
 $('fAt').onsubmit = e => {
   e.preventDefault();
-  $('ficha').replaceChildren(...[['Nome', $('aNome').value], ['Assunto', $('aArea').value], ['Relato', $('aRel').value]].map(([k, v]) => {
-    const p = document.createElement('p'), b = document.createElement('b'); b.textContent = k + ': '; p.append(b, v); return p; }));
+  const valor = $('aCampo').value.trim();
+  if (!valor) { $('aAviso').textContent = 'Escreva uma resposta para continuar.'; $('aCampo').focus({ preventScroll: true }); return; }
+  responde(valor);
 };
-const aviso = () => { $('vMsg').textContent = `Olá, ${$('vNome').value || 'cliente'}! Uma novidade no seu processo: ${$('vFase').value}.`; $('vStatus').textContent = 'Aguardando aprovação'; };
+// o segundo clique de um clique duplo não responde a pergunta seguinte
+$('fAt').addEventListener('click', e => { if (e.detail > 1) { e.preventDefault(); e.stopPropagation(); } }, true);
+$('fAt').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.shiftKey) return;
+  if (e.repeat) e.preventDefault();
+  else if (e.target.tagName === 'TEXTAREA') { e.preventDefault(); $('fAt').requestSubmit(); }
+});
+const RESPOSTA = 'Só o advogado pode avaliar isso, depois de olhar o seu caso.';
+$('aGanho').onclick = () => {
+  if ($('conv').lastElementChild?.textContent === RESPOSTA) return;
+  fala('Eu ganho essa causa?', true); fala(RESPOSTA);
+};
+const comeca = focar => { passo = 0; dados = {}; $('conv').replaceChildren(); ficha(); pede(focar); };
+$('aNovo').onclick = () => comeca(true);
+const aviso = () => { const nome = $('vNome').value.trim() || 'cliente', fase = $('vFase').value;
+  $('vMsg').textContent = fase === 'juntada' ? `Olá, ${nome}! Um novo documento foi incluído no seu processo. Vamos analisar e avisamos se precisar de algo.` : `Olá, ${nome}! Uma novidade no seu processo: ${fase}.`; $('vStatus').textContent = 'Aguardando aprovação'; };
 ['vNome', 'vFase'].forEach(id => $(id).addEventListener('input', aviso));
 $('vOk').onclick = () => $('vStatus').textContent = 'Aprovada. Nesta demonstração nada é enviado.';
-contrato(); aviso();
+contrato(); aviso(); comeca(false);
 })();
 </script>
 </body>
