@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eli Junior: automação para advocacia</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#14213D}
+@media (max-width:520px){.menu-link{display:none}}
+</style>
+</head>
+<body>
+<div style="background: #F3F5F8; color: #14213D; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+<header style="max-width: 1120px; margin: 0 auto; padding: clamp(16px, 3vw, 28px) 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600">Eli Junior</span>
+<nav style="display: flex; flex-wrap: wrap; gap: 8px">
+<a class="menu-link" href="#servicos" style="padding: 10px 14px; text-decoration: none; color: #14213D">O que automatizo</a>
+<a class="menu-link" href="#como" style="padding: 10px 14px; text-decoration: none; color: #14213D">Como trabalho</a>
+<a href="#conversa" style="padding: 10px 18px; text-decoration: none; color: #FFFFFF; background: #14213D; border-radius: 4px">Conversar</a>
+</nav>
+</header>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: clamp(24px, 5vw, 56px) 24px clamp(48px, 8vw, 96px); display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 64px); align-items: center">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
+<h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(36px, 5vw, 56px); line-height: 1.1; letter-spacing: -0.01em">Menos digitação no escritório. Mais tempo para o caso.</h1>
+<p style="margin: 0; max-width: 46ch; font-size: 19px; color: #46536E">Automações sob medida para escritórios de advocacia: documentos, atendimento e avisos ao cliente.</p>
+<a href="#conversa" style="padding: 14px 24px; background: #1D4ED8; color: #FFFFFF; text-decoration: none; border-radius: 4px; font-weight: 600">Conversar</a>
+</div>
+
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-weight: 600">Teste: digite e veja o documento se preencher.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<label for="nome" style="flex: 2 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600">Nome do cliente<input id="nome" type="text" value="Maria Exemplo da Silva" style="min-height: 44px; box-sizing: border-box; width: 100%; padding: 8px 12px; border: 1px solid #8A96AD; border-radius: 4px; font: 16px 'IBM Plex Sans', sans-serif; color: #14213D; background: #FFFFFF"></label>
+<label for="profissao" style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600">Profissão<input id="profissao" type="text" value="professora" style="min-height: 44px; box-sizing: border-box; width: 100%; padding: 8px 12px; border: 1px solid #8A96AD; border-radius: 4px; font: 16px 'IBM Plex Sans', sans-serif; color: #14213D; background: #FFFFFF"></label>
+</div>
+<div style="min-width: 0; background: #FFFFFF; border: 1px solid #D5DBE6; border-radius: 4px; padding: clamp(20px, 4vw, 40px); box-shadow: 0 24px 48px -24px rgba(20,33,61,0.28); display: flex; flex-direction: column; gap: 20px; font-family: 'Source Serif 4', Georgia, serif">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; color: #5A6781">
+<span>Exemplo com dados fictícios</span>
+<span style="color: #166534; font-weight: 600">Preenchido pelo cadastro</span>
+</div>
+<div style="text-align: center; font-weight: 600; font-size: 20px">PROCURAÇÃO</div>
+<p style="margin: 0; font-size: 17px; line-height: 2"><strong>Outorgante:</strong> <span style="background: #FDEB9E; padding: 2px 1px"><span id="nomeDoc">Maria Exemplo da Silva</span></span>, <span style="background: #FDEB9E; padding: 2px 1px">brasileira</span>, <span style="background: #FDEB9E; padding: 2px 1px"><span id="profissaoDoc">professora</span></span>, inscrita no CPF sob o nº <span style="background: #FDEB9E; padding: 2px 1px">000.000.000-00</span>.</p>
+<p style="margin: 0; font-size: 17px; line-height: 2"><strong>Outorgado:</strong> <span style="background: #FDEB9E; padding: 2px 1px">Dr. João Modelo</span>, OAB/SP nº <span style="background: #FDEB9E; padding: 2px 1px">000.000</span>.</p>
+<p style="margin: 0; font-size: 17px; line-height: 2; color: #46536E"><strong>Poderes:</strong> os da cláusula <em>ad judicia</em>, para o foro em geral.</p>
+<div style="border-top: 1px solid #14213D; width: 220px; margin: 24px auto 0; padding-top: 8px; text-align: center; font-size: 14px">Outorgante</div>
+</div>
+</div>
+</section>
+
+<section id="servicos" style="background: #FFFFFF; border-top: 1px solid #D5DBE6; border-bottom: 1px solid #D5DBE6">
+<div style="max-width: 1120px; margin: 0 auto; padding: clamp(48px, 7vw, 80px) 24px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0 0 32px; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(28px, 4vw, 36px)">O que automatizo</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 48px; padding: 28px 0; border-top: 1px solid #14213D">
+<h3 style="margin: 0; flex: 1 1 240px; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600">Documentos repetidos</h3>
+<p style="margin: 0; flex: 2 1 300px; color: #46536E">Procuração, contrato de honorários e petição padrão saem prontos a partir do cadastro do cliente. Você revisa antes de enviar para assinatura.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 48px; padding: 28px 0; border-top: 1px solid #D5DBE6">
+<h3 style="margin: 0; flex: 1 1 240px; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600">Primeiro atendimento</h3>
+<p style="margin: 0; flex: 2 1 300px; color: #46536E">Quem chega pelo WhatsApp informa os dados e envia os documentos antes da primeira reunião.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 48px; padding: 28px 0; border-top: 1px solid #D5DBE6">
+<h3 style="margin: 0; flex: 1 1 240px; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600">Aviso ao cliente</h3>
+<p style="margin: 0; flex: 2 1 300px; color: #46536E">O andamento chega ao cliente em linguagem simples, depois que o advogado aprova.</p>
+</div>
+</div>
+</section>
+
+<section id="como" style="max-width: 1120px; margin: 0 auto; padding: clamp(48px, 7vw, 80px) 24px; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(28px, 4vw, 36px)">Como trabalho</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 32px">
+<li style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Source Serif 4', Georgia, serif; color: #1D4ED8; font-size: 20px">1ª etapa</span><strong style="font-size: 20px">Conversa</strong><span style="color: #46536E">Entendo a rotina e escolho com você um único problema.</span></li>
+<li style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Source Serif 4', Georgia, serif; color: #1D4ED8; font-size: 20px">2ª etapa</span><strong style="font-size: 20px">Teste com dados inventados</strong><span style="color: #46536E">Você vê funcionando antes de qualquer dado real entrar.</span></li>
+<li style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Source Serif 4', Georgia, serif; color: #1D4ED8; font-size: 20px">3ª etapa</span><strong style="font-size: 20px">Uso no dia a dia</strong><span style="color: #46536E">Combinamos por escrito onde os dados ficam e quem acessa.</span></li>
+</ol>
+</section>
+
+<section style="background: #FFFFFF; border-top: 1px solid #D5DBE6">
+<div style="max-width: 1120px; margin: 0 auto; padding: clamp(48px, 7vw, 80px) 24px; display: flex; flex-wrap: wrap; gap: 16px 48px">
+<h2 style="margin: 0; flex: 1 1 240px; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(28px, 4vw, 36px)">Quem faz</h2>
+<p style="margin: 0; flex: 2 1 300px; max-width: 60ch; font-size: 19px; color: #46536E">Sou Eli, desenvolvedor. Trabalho com sistemas de gestão, integrações e automação. Você fala direto com quem constrói.</p>
+</div>
+</section>
+
+<section id="conversa" style="background: #14213D; color: #FFFFFF">
+<div style="max-width: 1120px; margin: 0 auto; padding: clamp(48px, 6vw, 72px) 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: clamp(28px, 4vw, 36px)">Qual tarefa você não aguenta mais repetir?</h2>
+<p style="margin: 0; color: #C5CEE0">WhatsApp (11) 97471-7097</p>
+</div>
+<a href="https://wa.me/5511974717097" target="_blank" rel="noopener" style="min-height: 48px; padding: 14px 24px; background: #FDEB9E; color: #14213D; border: 0; border-radius: 4px; font: 600 17px 'IBM Plex Sans', sans-serif; cursor: pointer; display: inline-flex; align-items: center; box-sizing: border-box; text-decoration: none">Conversar no WhatsApp</a>
+</div>
+</section>
+
+</div>
+<script>
+for (const id of ['nome','profissao']) document.getElementById(id).addEventListener('input', e => { document.getElementById(id+'Doc').textContent = e.target.value || '__________'; });
+</script>
+</body>
+</html>
